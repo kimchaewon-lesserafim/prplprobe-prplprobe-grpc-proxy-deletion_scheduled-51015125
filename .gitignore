@@ -1,0 +1,5 @@
+.vscode
+openwrt
+output
+yocto
+/Makefile
