@@ -1,5 +1,12 @@
 .vscode
-openwrt
 output
+openwrt
 yocto
-/Makefile
+CMakeCache.txt
+CMakeFiles
+cmake_install.cmake
+Makefile
+prplprobe-grpc-proxy
+.ninja_deps
+.ninja_log
+build.ninja
