@@ -409,7 +409,7 @@ public:
         T_in request;
 
         string json_string = GET_CHAR(args, "args") ? : "";
-        util::Status status = JsonStringToMessage(json_string, &request);
+        auto status = JsonStringToMessage(json_string, &request);
         if (!status.ok()) {
             SAH_TRACEZ_ERROR(ME, "error: %d", status.code());
         }
@@ -421,7 +421,11 @@ public:
         amxd_status_t ret_status = proxy_obj->callRPC(request, &reply);
 
         string json_string_out;
-        MessageToJsonString(reply, &json_string_out);
+        status = MessageToJsonString(reply, &json_string_out);
+        if (!status.ok()) {
+            SAH_TRACE_ERROR("Failed to parse reply");
+        }
+
         amxc_var_set_type(ret, AMXC_VAR_ID_CSTRING);
         amxc_var_set(cstring_t, ret, json_string_out.c_str());
 
